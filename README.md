@@ -1,70 +1,50 @@
-# Getting Started with Create React App
+# Clinic desk: web app for a doctor and a compounder
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React app for a small clinic. The compounder registers a patient at the front desk. The doctor sees the patient in a list, writes notes and chooses medicines.
 
-## Available Scripts
+## How it works
 
-In the project directory, you can run:
+```mermaid
+flowchart LR
+    L[Login] --> C[Compounder]
+    L --> D[Doctor]
+    C --> R[Register a patient]
+    R --> Q[Patient list]
+    Q --> D
+    D --> P[Notes and medicines]
+    P --> A[(API server)]
+    R --> A
+```
 
-### `npm start`
+| Page | Path | Who uses it |
+|---|---|---|
+| Login | `/login` | Doctor and compounder |
+| Register a patient | `/register_patient` | Compounder |
+| Appointments and prescription | `/doctor_appointment` | Doctor |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Run it
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+git clone https://github.com/SaiNikhilk2002/doctorfrontend && cd doctorfrontend
+npm install
+npm start        # http://localhost:3000
+```
 
-### `npm test`
+The API server is a separate project and is not in this repository. Its address is written inside the files in `src/components`. Change it to your own server before you log in.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Built with
 
-### `npm run build`
+React 18, React Router 6, React Select for the medicine search, SweetAlert2 for messages, Create React App.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Limits
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+This is an early project, and it is **not ready for real patient data**:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- The page calls the API over plain `http`, without a login token.
+- A page is not protected. Anyone who knows the path can open it.
+- The server address should come from an environment variable.
+- The list of medicines is sample data.
 
-### `npm run eject`
+## Author
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Sai Nikhil Kammari** · [LinkedIn](https://www.linkedin.com/in/sai-nikhil22) · [GitHub](https://github.com/SaiNikhilk2002)
